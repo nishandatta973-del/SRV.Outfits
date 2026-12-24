@@ -1,19 +1,16 @@
-```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SRV. OUTFITS — Black Luxury Fashion</title>
-    <!-- Load Tailwind CSS and Hind Siliguri + Font Awesome icons -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
 
     <script>
-        // Bind Tailwind theme tokens to CSS variables so Admin theme presets apply immediately
         tailwind.config = {
             theme: {
                 extend: {
@@ -36,7 +33,6 @@
     </script>
 
     <style>
-        /* Black Luxury default palette: Black, White, and Gold */
         :root {
             --lux-bg: #09090b;
             --lux-surface: #141417;
@@ -44,33 +40,6 @@
             --lux-border: #38301c;
             --lux-accent: #d4af37;
             --lux-accent-soft: #f5e6b3;
-        }
-
-        body[data-theme="olive"] {
-            --lux-bg: #0d1208;
-            --lux-surface: #161e0e;
-            --lux-card: #1d2712;
-            --lux-border: #3c4f24;
-            --lux-accent: #a3e635;
-            --lux-accent-soft: #ecfccb;
-        }
-
-        body[data-theme="navy"] {
-            --lux-bg: #070d19;
-            --lux-surface: #0e1729;
-            --lux-card: #132038;
-            --lux-border: #253b63;
-            --lux-accent: #eab308;
-            --lux-accent-soft: #fef08a;
-        }
-
-        body[data-theme="burgundy"] {
-            --lux-bg: #14070b;
-            --lux-surface: #210b12;
-            --lux-card: #2b0f18;
-            --lux-border: #591e31;
-            --lux-accent: #fbbf24;
-            --lux-accent-soft: #fde68a;
         }
 
         body {
@@ -141,12 +110,13 @@
         <span id="topCodBannerText"></span>
     </div>
 
-    <!-- Header (Hidden Admin access is never shown as a visible button) -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 bg-lux-bg/95 backdrop-blur border-b border-lux-border">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
-            <!-- Clicking logo 5 times or pressing Ctrl+Shift+A opens Hidden Admin Auth -->
             <button type="button" id="brandLogoBtn" class="flex items-center gap-2.5 text-left select-none focus:outline-none">
-                <div id="headerLogoBox" class="w-11 h-11 rounded-xl bg-black border border-lux-accent/60 flex items-center justify-center overflow-hidden shrink-0"></div>
+                <div id="headerLogoBox" class="w-11 h-11 rounded-xl bg-black border border-lux-accent/60 flex items-center justify-center overflow-hidden shrink-0">
+                    <i class="fa-solid fa-crown text-lux-accent text-lg"></i>
+                </div>
                 <div>
                     <span id="hdrStoreName" class="block text-lg sm:text-2xl font-bold tracking-wider text-white">SRV. OUTFITS</span>
                     <span id="hdrTagline" class="block text-[10px] sm:text-xs text-lux-accent tracking-wider uppercase">Black Luxury Fashion</span>
@@ -184,13 +154,13 @@
         </div>
     </header>
 
-    <!-- Editable Top 2-3 Line Intro Description + Separate Facebook Page & Live Shop Details -->
+    <!-- Intro & Links -->
     <section class="bg-lux-surface/90 border-b border-lux-border">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5">
             <div class="space-y-2 max-w-4xl">
-                <p id="topIntroDesc" class="text-xs sm:text-sm text-zinc-200 leading-relaxed line-clamp-3"></p>
+                <p id="topIntroDesc" class="text-xs sm:text-sm text-zinc-200 leading-relaxed"></p>
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-lux-accentSoft">
-                    <a id="topFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-lux-accent inline-flex items-center gap-1.5">
+                    <a id="topFbLink" href="[https://facebook.com](https://facebook.com)" target="_blank" rel="noopener noreferrer" class="hover:text-lux-accent inline-flex items-center gap-1.5">
                         <i class="fa-brands fa-facebook text-lux-accent"></i>
                         <span id="topFbLabel"></span>
                     </a>
@@ -220,10 +190,10 @@
                 </div>
                 <div class="lg:col-span-5 grid grid-cols-2 gap-3">
                     <div class="relative rounded-2xl overflow-hidden border border-lux-accent/40 aspect-[3/4] bg-black">
-                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60" onerror="this.src='https://placehold.co/400x520/18181b/d4af37?text=SRV.+OUTFITS'" alt="SRV. OUTFITS Collection" class="w-full h-full object-cover">
+                        <img src="[https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60](https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60)" onerror="this.src='[https://placehold.co/400x520/18181b/d4af37?text=SRV.+OUTFITS](https://placehold.co/400x520/18181b/d4af37?text=SRV.+OUTFITS)'" alt="SRV. OUTFITS Collection" class="w-full h-full object-cover">
                     </div>
                     <div class="relative rounded-2xl overflow-hidden border border-lux-border aspect-[3/4] bg-black mt-4">
-                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=60" onerror="this.src='https://placehold.co/400x520/18181b/d4af37?text=BLACK+LUXURY'" alt="SRV. OUTFITS Shirts" class="w-full h-full object-cover">
+                        <img src="[https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=60](https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=60)" onerror="this.src='[https://placehold.co/400x520/18181b/d4af37?text=BLACK+LUXURY](https://placehold.co/400x520/18181b/d4af37?text=BLACK+LUXURY)'" alt="SRV. OUTFITS Shirts" class="w-full h-full object-cover">
                     </div>
                 </div>
             </div>
@@ -251,7 +221,9 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
             <div class="space-y-2">
                 <div class="flex items-center gap-2.5">
-                    <div id="footerLogoBox" class="w-10 h-10 rounded-xl bg-black border border-lux-accent/50 flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div id="footerLogoBox" class="w-10 h-10 rounded-xl bg-black border border-lux-accent/50 flex items-center justify-center overflow-hidden shrink-0">
+                        <i class="fa-solid fa-crown text-lux-accent"></i>
+                    </div>
                     <div>
                         <p id="ftrStoreName" class="font-bold text-white text-base">SRV. OUTFITS</p>
                         <p id="ftrTagline" class="text-xs text-lux-accent">Black Luxury Fashion</p>
@@ -265,7 +237,7 @@
                 <p><i class="fa-solid fa-envelope text-lux-accent mr-1.5"></i> <span id="ftrEmail"></span></p>
                 <p><i class="fa-solid fa-phone text-lux-accent mr-1.5"></i> <span id="ftrPhone"></span></p>
                 <p><i class="fa-solid fa-location-dot text-lux-accent mr-1.5"></i> <span id="ftrAddress"></span></p>
-                <p><i class="fa-brands fa-facebook text-lux-accent mr-1.5"></i> <a id="ftrFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-lux-accent"><span id="ftrFbLabel"></span></a></p>
+                <p><i class="fa-brands fa-facebook text-lux-accent mr-1.5"></i> <a id="ftrFbLink" href="[https://facebook.com](https://facebook.com)" target="_blank" rel="noopener noreferrer" class="underline hover:text-lux-accent"><span id="ftrFbLabel"></span></a></p>
                 <p><i class="fa-solid fa-store text-lux-accent mr-1.5"></i> <span id="ftrLiveShop"></span></p>
             </div>
 
@@ -284,9 +256,7 @@
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- PRODUCT DETAIL + PHOTO/COMMENT REVIEWS MODAL                          -->
-    <!-- ===================================================================== -->
+    <!-- Product Detail Modal -->
     <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
         <div class="bg-lux-surface border border-lux-border rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto modal-anim">
             <div class="sticky top-0 z-20 bg-lux-bg/95 border-b border-lux-border px-4 py-3 flex items-center justify-between">
@@ -299,9 +269,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- SHOPPING CART DRAWER                                                  -->
-    <!-- ===================================================================== -->
+    <!-- Shopping Cart Drawer -->
     <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
         <div class="w-full max-w-md bg-lux-surface border-l border-lux-border h-full flex flex-col modal-anim">
             <div class="p-4 border-b border-lux-border flex items-center justify-between">
@@ -324,9 +292,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- CUSTOMER LOGIN / GOOGLE LOGIN / ORDERS / CUSTOMER SETTINGS MODAL      -->
-    <!-- ===================================================================== -->
+    <!-- Customer Account / Login Modal -->
     <div id="customerModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
         <div class="bg-lux-surface border border-lux-accent/50 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto modal-anim">
             <div class="sticky top-0 z-10 bg-lux-bg border-b border-lux-border px-4 py-3 flex items-center justify-between">
@@ -342,9 +308,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- COD ORDER CONFIRMATION MODAL (OPENED AFTER LOGIN)                   -->
-    <!-- ===================================================================== -->
+    <!-- COD Order Confirmation Modal -->
     <div id="orderConfirmModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
         <div class="bg-lux-surface border border-lux-accent/60 rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto modal-anim">
             <div class="sticky top-0 z-10 bg-lux-bg border-b border-lux-border px-4 py-3 flex items-center justify-between">
@@ -365,4 +329,36 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label id="ocNameLabel" for="ocName" class="block text-xs font-semibold text-zinc-300 mb-1"></label>
-                        <input id="o
+                        <input id="ocName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-lux-card border border-lux-border text-white text-sm focus:outline-none focus:border-lux-accent">
+                    </div>
+                    <div>
+                        <label id="ocPhoneLabel" for="ocPhone" class="block text-xs font-semibold text-zinc-300 mb-1"></label>
+                        <input id="ocPhone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl bg-lux-card border border-lux-border text-white text-sm focus:outline-none focus:border-lux-accent">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="ocAddressLabel" for="ocAddress" class="block text-xs font-semibold text-zinc-300 mb-1"></label>
+                    <textarea id="ocAddress" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-lux-card border border-lux-border text-white text-sm focus:outline-none focus:border-lux-accent"></textarea>
+                </div>
+
+                <button type="submit" id="ocSubmitBtn" class="btn-gold w-full py-3 rounded-xl font-bold text-sm"></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Status Toast -->
+    <div id="toastBox" class="hidden fixed bottom-5 right-5 z-[80] bg-lux-card border border-lux-accent text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold max-w-xs"></div>
+
+    <script>
+        const PRODUCTS = [
+            {
+                id: 'p1',
+                name: { bn: 'ব্ল্যাক লাক্সারি প্রিমিয়াম টি-শার্ট', en: 'Black Luxury Premium Tee' },
+                category: { bn: 'টি-শার্ট', en: 'T-Shirts' },
+                price: 1250,
+                sizes: ['M', 'L', 'XL'],
+                image: '[https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60](https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60)',
+                desc: {
+                    bn: 'আরামদায়ক ও টেকসই কটন ফ্যাব্রিকে তৈরি প্রিমিয়াম ব্ল্যাক টি-শার্ট।',
+                    en: 'Premium black cotton
