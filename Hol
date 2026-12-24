@@ -1,0 +1,296 @@
+
+let toastTimeout = null;
+
+const MAX_IMAGE_BYTES = 1024 * 1024;
+
+const ALLOWED_IMAGE_TYPES = [
+    'image/jpeg',
+    'image/png',
+    'image/webp'
+];
+
+// Validate uploaded image
+function isValidImageFile(file, maxBytes = MAX_IMAGE_BYTES) {
+    return Boolean(
+        file &&
+        typeof file.type === 'string' &&
+        ALLOWED_IMAGE_TYPES.includes(file.type.toLowerCase()) &&
+        file.size > 0 &&
+        file.size <= maxBytes
+    );
+}
+
+// Safe translation
+function getMessage(key, fallback) {
+    try {
+        if (typeof t === 'function') {
+            return t(key) || fallback;
+        }
+    } catch (error) {
+        console.warn('Translation error:', error);
+    }
+
+    return fallback;
+}
+
+// Safe API response
+async function readApiResponse(res) {
+    try {
+        const data = await res.json();
+
+        if (data && typeof data === 'object') {
+            return data;
+        }
+
+        return {};
+    } catch {
+        return {};
+    }
+}
+
+// Customer Login
+async function handleCustomerLogin(e) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+
+    if (!form) return;
+
+    if (form.dataset.submitting === 'true') return;
+
+    const submitBtn = form.querySelector(
+        'button[type="submit"]'
+    );
+
+    const identifier =
+        document.getElementById('loginIdentifier')?.value.trim() || '';
+
+    const password =
+        document.getElementById('loginPassword')?.value || '';
+
+    if (!identifier || !password) {
+        showToast(
+            getMessage(
+                'requiredFieldsToast',
+                'Please enter your email/phone and password'
+            )
+        );
+        return;
+    }
+
+    form.dataset.submitting = 'true';
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+    }
+
+    try {
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({
+                identifier,
+                password
+            })
+        });
+
+        const data = await readApiResponse(res);
+
+        if (!res.ok) {
+            showToast(
+                data.message ||
+                getMessage(
+                    'invalidCredentialsToast',
+                    'Invalid credentials'
+                )
+            );
+            return;
+        }
+
+        if (!data.user || typeof data.user !== 'object') {
+            showToast(
+                'Login response is invalid. Please try again.'
+            );
+            return;
+        }
+
+        if (typeof completeLoginSession !== 'function') {
+            showToast(
+                'Login session handler is unavailable.'
+            );
+            return;
+        }
+
+        completeLoginSession(
+            data.user,
+            getMessage(
+                'loggedInToast',
+                'Logged in successfully'
+            )
+        );
+
+    } catch (error) {
+        console.error('Customer login error:', error);
+
+        showToast(
+            getMessage(
+                'networkErrorToast',
+                'Network error. Please try again.'
+            )
+        );
+    } finally {
+        form.dataset.submitting = 'false';
+
+        if (submitBtn) {
+            submitBtn.disabled = false;
+        }
+    }
+}
+
+// Customer Product Review
+async function handleAddReview(e, productId) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+
+    if (!form) return;
+
+    if (form.dataset.submitting === 'true') return;
+
+    if (
+        productId === null ||
+        productId === undefined ||
+        String(productId).trim() === ''
+    ) {
+        showToast('Invalid product ID. Please try again.');
+        return;
+    }
+
+    const submitBtn = form.querySelector(
+        'button[type="submit"]'
+    );
+
+    const authorInput =
+        document.getElementById('revAuthorInput');
+
+    const commentInput =
+        document.getElementById('revCommentInput');
+
+    const fileInput =
+        document.getElementById('revPhotoInput');
+
+    const author =
+        authorInput?.value.trim() || '';
+
+    const comment =
+        commentInput?.value.trim() || '';
+
+    const file =
+        fileInput?.files?.[0] || null;
+
+    if (!author || !comment) {
+        showToast(
+            getMessage(
+                'reviewRequiredToast',
+                'Name and comment are required'
+            )
+        );
+        return;
+    }
+
+    if (file && !isValidImageFile(file)) {
+        showToast(
+            getMessage(
+                'invalidImageToast',
+                'Select a JPG, PNG, or WebP image under 1MB'
+            )
+        );
+        return;
+    }
+
+    form.dataset.submitting = 'true';
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+    }
+
+    try {
+        const payload = new FormData();
+
+        payload.append('productId', String(productId));
+        payload.append('author', author);
+        payload.append('comment', comment);
+
+        if (file) {
+            payload.append('photo', file);
+        }
+
+        const res = await fetch(
+            `/api/products/${encodeURIComponent(String(productId))}/reviews`,
+            {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: payload
+            }
+        );
+
+        const data = await readApiResponse(res);
+
+        if (!res.ok) {
+            showToast(
+                data.message ||
+                getMessage(
+                    'reviewErrorToast',
+                    'Could not submit review'
+                )
+            );
+            return;
+        }
+
+        if (authorInput) {
+            authorInput.value = '';
+        }
+
+        if (commentInput) {
+            commentInput.value = '';
+        }
+
+        if (fileInput) {
+            fileInput.value = '';
+        }
+
+        if (typeof renderProductModalBody === 'function') {
+            await renderProductModalBody(productId);
+        }
+
+        showToast(
+            getMessage(
+                'reviewAddedToast',
+                'Review submitted successfully'
+            )
+        );
+
+    } catch (error) {
+        console.error('Review submission error:', error);
+
+        showToast(
+            getMessage(
+                'networkErrorToast',
+                'Network error. Please try again.'
+            )
+        );
+    } finally {
+        form.dataset.submitting = 'false';
+
+        if (submitBtn) {
+            submitBtn.disabled = false;
+        }
+    }
+}
