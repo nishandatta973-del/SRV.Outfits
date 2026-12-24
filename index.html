@@ -1,0 +1,368 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRV. OUTFITS — Black Luxury Fashion</title>
+    <!-- Load Tailwind CSS and Hind Siliguri + Font Awesome icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        // Bind Tailwind theme tokens to CSS variables so Admin theme presets apply immediately
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif']
+                    },
+                    colors: {
+                        lux: {
+                            bg: 'var(--lux-bg, #09090b)',
+                            surface: 'var(--lux-surface, #141417)',
+                            card: 'var(--lux-card, #18181b)',
+                            border: 'var(--lux-border, #38301c)',
+                            accent: 'var(--lux-accent, #d4af37)',
+                            accentSoft: 'var(--lux-accent-soft, #f5e6b3)'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Black Luxury default palette: Black, White, and Gold */
+        :root {
+            --lux-bg: #09090b;
+            --lux-surface: #141417;
+            --lux-card: #18181b;
+            --lux-border: #38301c;
+            --lux-accent: #d4af37;
+            --lux-accent-soft: #f5e6b3;
+        }
+
+        body[data-theme="olive"] {
+            --lux-bg: #0d1208;
+            --lux-surface: #161e0e;
+            --lux-card: #1d2712;
+            --lux-border: #3c4f24;
+            --lux-accent: #a3e635;
+            --lux-accent-soft: #ecfccb;
+        }
+
+        body[data-theme="navy"] {
+            --lux-bg: #070d19;
+            --lux-surface: #0e1729;
+            --lux-card: #132038;
+            --lux-border: #253b63;
+            --lux-accent: #eab308;
+            --lux-accent-soft: #fef08a;
+        }
+
+        body[data-theme="burgundy"] {
+            --lux-bg: #14070b;
+            --lux-surface: #210b12;
+            --lux-card: #2b0f18;
+            --lux-border: #591e31;
+            --lux-accent: #fbbf24;
+            --lux-accent-soft: #fde68a;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--lux-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--lux-accent) 0%, #b58d20 100%);
+            color: #09090b;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+            filter: brightness(1.06);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .btn-dark {
+            background-color: #09090b;
+            color: #ffffff;
+            border: 1px solid var(--lux-border);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-dark:hover {
+            border-color: var(--lux-accent);
+            transform: translateY(-1px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-anim {
+            animation: modalFade 0.2s ease forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top COD Only Announcement Bar -->
+    <div class="bg-lux-surface border-b border-lux-border text-lux-accentSoft text-xs sm:text-sm py-2 px-3 text-center font-medium">
+        <i class="fa-solid fa-crown text-lux-accent mr-1"></i>
+        <span id="topCodBannerText"></span>
+    </div>
+
+    <!-- Header (Hidden Admin access is never shown as a visible button) -->
+    <header class="sticky top-0 z-40 bg-lux-bg/95 backdrop-blur border-b border-lux-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Clicking logo 5 times or pressing Ctrl+Shift+A opens Hidden Admin Auth -->
+            <button type="button" id="brandLogoBtn" class="flex items-center gap-2.5 text-left select-none focus:outline-none">
+                <div id="headerLogoBox" class="w-11 h-11 rounded-xl bg-black border border-lux-accent/60 flex items-center justify-center overflow-hidden shrink-0"></div>
+                <div>
+                    <span id="hdrStoreName" class="block text-lg sm:text-2xl font-bold tracking-wider text-white">SRV. OUTFITS</span>
+                    <span id="hdrTagline" class="block text-[10px] sm:text-xs text-lux-accent tracking-wider uppercase">Black Luxury Fashion</span>
+                </div>
+            </button>
+
+            <!-- Desktop Search -->
+            <div class="hidden md:flex flex-1 max-w-md mx-3">
+                <input id="searchDesk" type="text" class="w-full py-2 px-4 rounded-xl bg-lux-card border border-lux-border text-white placeholder-zinc-400 text-sm focus:outline-none focus:border-lux-accent">
+            </div>
+
+            <!-- Language Toggle, Customer Account & Cart -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" id="langToggleBtn" class="btn-dark px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-lux-accent flex items-center gap-1">
+                    <i class="fa-solid fa-language"></i>
+                    <span id="langToggleLabel">EN</span>
+                </button>
+
+                <button type="button" id="hdrAccountBtn" class="btn-dark px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-user text-lux-accent"></i>
+                    <span id="hdrAccountText" class="max-w-[90px] sm:max-w-[120px] truncate"></span>
+                </button>
+
+                <button type="button" id="hdrCartBtn" class="relative btn-gold px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="hdrCartText"></span>
+                    <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-white text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="px-3 pb-3 md:hidden">
+            <input id="searchMob" type="text" class="w-full py-2 px-3.5 rounded-xl bg-lux-card border border-lux-border text-white placeholder-zinc-400 text-sm focus:outline-none focus:border-lux-accent">
+        </div>
+    </header>
+
+    <!-- Editable Top 2-3 Line Intro Description + Separate Facebook Page & Live Shop Details -->
+    <section class="bg-lux-surface/90 border-b border-lux-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5">
+            <div class="space-y-2 max-w-4xl">
+                <p id="topIntroDesc" class="text-xs sm:text-sm text-zinc-200 leading-relaxed line-clamp-3"></p>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-lux-accentSoft">
+                    <a id="topFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-lux-accent inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-facebook text-lux-accent"></i>
+                        <span id="topFbLabel"></span>
+                    </a>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-store text-lux-accent"></i>
+                        <span id="topLiveShopLabel"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Storefront Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+        <!-- Hero Banner -->
+        <section class="rounded-2xl border border-lux-border bg-gradient-to-br from-black via-lux-surface to-zinc-950 p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                    <span id="heroBadgeText" class="inline-block bg-lux-card border border-lux-accent/40 text-lux-accent text-xs font-bold px-3.5 py-1 rounded-full"></span>
+                    <h1 id="heroStoreName" class="text-3xl sm:text-5xl font-bold tracking-wide text-white">SRV. OUTFITS</h1>
+                    <p id="heroSubtitleText" class="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"></p>
+                    <div class="pt-1 flex flex-wrap justify-center lg:justify-start gap-3">
+                        <button type="button" id="heroShopNowBtn" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm"></button>
+                        <button type="button" id="heroCustomerBtn" class="btn-dark px-5 py-3 rounded-xl font-semibold text-sm"></button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div class="relative rounded-2xl overflow-hidden border border-lux-accent/40 aspect-[3/4] bg-black">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=60" onerror="this.src='https://placehold.co/400x520/18181b/d4af37?text=SRV.+OUTFITS'" alt="SRV. OUTFITS Collection" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden border border-lux-border aspect-[3/4] bg-black mt-4">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop&q=60" onerror="this.src='https://placehold.co/400x520/18181b/d4af37?text=BLACK+LUXURY'" alt="SRV. OUTFITS Shirts" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter Bar & Product Grid -->
+        <section id="productsSection" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-lux-accent rounded-full"></span>
+                    <span id="productsHeadingText"></span>
+                </h2>
+                <span id="productCountLabel" class="text-xs bg-lux-card border border-lux-border text-lux-accentSoft px-3 py-1.5 rounded-xl font-semibold">0</span>
+            </div>
+
+            <div id="categoryBar" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-lux-surface border-t border-lux-border mt-12 py-8 px-4 sm:px-6 text-zinc-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+            <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                    <div id="footerLogoBox" class="w-10 h-10 rounded-xl bg-black border border-lux-accent/50 flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div>
+                        <p id="ftrStoreName" class="font-bold text-white text-base">SRV. OUTFITS</p>
+                        <p id="ftrTagline" class="text-xs text-lux-accent">Black Luxury Fashion</p>
+                    </div>
+                </div>
+                <p id="ftrCodNote" class="text-xs text-zinc-400"></p>
+            </div>
+
+            <div class="space-y-1.5 text-xs text-zinc-300">
+                <p id="ftrContactHeading" class="font-bold text-white text-sm mb-1"></p>
+                <p><i class="fa-solid fa-envelope text-lux-accent mr-1.5"></i> <span id="ftrEmail"></span></p>
+                <p><i class="fa-solid fa-phone text-lux-accent mr-1.5"></i> <span id="ftrPhone"></span></p>
+                <p><i class="fa-solid fa-location-dot text-lux-accent mr-1.5"></i> <span id="ftrAddress"></span></p>
+                <p><i class="fa-brands fa-facebook text-lux-accent mr-1.5"></i> <a id="ftrFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-lux-accent"><span id="ftrFbLabel"></span></a></p>
+                <p><i class="fa-solid fa-store text-lux-accent mr-1.5"></i> <span id="ftrLiveShop"></span></p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <p id="ftrAccountHeading" class="font-bold text-white text-sm"></p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="ftrLoginBtn" class="btn-dark px-3 py-1.5 rounded-lg font-semibold"></button>
+                    <button type="button" id="ftrSettingsBtn" class="btn-dark px-3 py-1.5 rounded-lg font-semibold"></button>
+                    <button type="button" id="ftrCartBtn" class="btn-gold px-3 py-1.5 rounded-lg font-bold"></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-6 pt-4 border-t border-lux-border text-[11px] text-zinc-500 flex flex-col sm:flex-row justify-between gap-2">
+            <p>© <span id="ftrCopyName">SRV. OUTFITS</span>. <span id="ftrRightsText"></span></p>
+            <p id="ftrDemoDisclaimer"></p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- PRODUCT DETAIL + PHOTO/COMMENT REVIEWS MODAL                          -->
+    <!-- ===================================================================== -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-lux-surface border border-lux-border rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto modal-anim">
+            <div class="sticky top-0 z-20 bg-lux-bg/95 border-b border-lux-border px-4 py-3 flex items-center justify-between">
+                <span id="pmCategory" class="text-xs font-bold text-lux-accent uppercase"></span>
+                <button type="button" id="closeProductModalBtn" class="w-8 h-8 rounded-full bg-lux-card border border-lux-border text-white hover:border-lux-accent flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="productModalBody" class="p-4 sm:p-6"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SHOPPING CART DRAWER                                                  -->
+    <!-- ===================================================================== -->
+    <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
+        <div class="w-full max-w-md bg-lux-surface border-l border-lux-border h-full flex flex-col modal-anim">
+            <div class="p-4 border-b border-lux-border flex items-center justify-between">
+                <h3 class="font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-lux-accent"></i>
+                    <span id="cartDrawerTitle"></span>
+                </h3>
+                <button type="button" id="closeCartDrawerBtn" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="cartItemsBox" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div class="p-4 border-t border-lux-border bg-lux-card space-y-3">
+                <div class="flex justify-between text-sm font-bold">
+                    <span id="cartSubtotalLabel"></span>
+                    <span id="cartSubtotalVal" class="text-lux-accent">৳0</span>
+                </div>
+                <button type="button" id="cartCheckoutBtn" class="btn-gold w-full py-3 rounded-xl font-bold text-sm"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMER LOGIN / GOOGLE LOGIN / ORDERS / CUSTOMER SETTINGS MODAL      -->
+    <!-- ===================================================================== -->
+    <div id="customerModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-lux-surface border border-lux-accent/50 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto modal-anim">
+            <div class="sticky top-0 z-10 bg-lux-bg border-b border-lux-border px-4 py-3 flex items-center justify-between">
+                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-user-gear text-lux-accent"></i>
+                    <span id="customerModalTitle"></span>
+                </h3>
+                <button type="button" id="closeCustomerModalBtn" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="customerModalBody" class="p-4 sm:p-6"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COD ORDER CONFIRMATION MODAL (OPENED AFTER LOGIN)                   -->
+    <!-- ===================================================================== -->
+    <div id="orderConfirmModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-lux-surface border border-lux-accent/60 rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto modal-anim">
+            <div class="sticky top-0 z-10 bg-lux-bg border-b border-lux-border px-4 py-3 flex items-center justify-between">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-lux-accent"></i>
+                    <span id="ocModalTitle"></span>
+                </h3>
+                <button type="button" id="closeOrderConfirmModalBtn" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="orderConfirmForm" class="p-5 space-y-4">
+                <div id="ocCodNotice" class="bg-lux-card border border-lux-accent/40 rounded-xl p-3 text-xs text-lux-accentSoft"></div>
+
+                <div id="ocItemsSummary" class="bg-lux-card border border-lux-border rounded-xl p-3 space-y-1.5 text-xs"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="ocNameLabel" for="ocName" class="block text-xs font-semibold text-zinc-300 mb-1"></label>
+                        <input id="o
